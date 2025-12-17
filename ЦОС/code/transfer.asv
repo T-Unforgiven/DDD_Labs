@@ -1,0 +1,18 @@
+function [y] = transfer(b, a, x)
+n1 = size(x);
+n = n1(2);
+b_size = size(b);
+b_size = b_size(2);
+b_1 = [b, zeros(1,n-b_size)];
+a_size = size(a);
+a_size = a_size(2);
+a_1 = [a, zeros(1,n-a_size)];
+iter = 0;
+while iter < n
+    i = 0;
+    while i <= iter 
+        sum1(iter-i+1) += b(i+1)*x(iter-i+1); 
+    end
+    iter = iter+1;
+end
+end
